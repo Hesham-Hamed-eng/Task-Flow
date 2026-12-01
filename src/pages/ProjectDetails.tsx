@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { useData } from "../context/DataContext";
+import { useToast } from "../hooks/useToast";
 
 import type { Task } from "../types";
 
@@ -23,6 +24,7 @@ export function ProjectDetails() {
   const { id } = useParams();
 
   const { projects, members, tasks, setTasks } = useData();
+  const { showToast } = useToast();
 
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | undefined>();
@@ -79,6 +81,8 @@ export function ProjectDetails() {
             : task
         )
       );
+
+      showToast("Task updated successfully!");
     } else {
       const newTask: Task = {
         id: crypto.randomUUID(),
@@ -87,6 +91,8 @@ export function ProjectDetails() {
       };
 
       setTasks([...tasks, newTask]);
+
+      showToast("Task created successfully!");
     }
 
     setShowTaskForm(false);
@@ -106,19 +112,24 @@ export function ProjectDetails() {
     if (!confirmed) return;
 
     setTasks(tasks.filter((task) => task.id !== taskId));
+
+    showToast("Task deleted successfully!");
   };
+
   const handleStatusChange = (
-  taskId: string,
-  newStatus: Task["status"]
-) => {
-  setTasks(
-    tasks.map((task) =>
-      task.id === taskId
-        ? { ...task, status: newStatus }
-        : task
-    )
-  );
-};
+    taskId: string,
+    newStatus: Task["status"]
+  ) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === taskId
+          ? { ...task, status: newStatus }
+          : task
+      )
+    );
+
+    showToast("Task status updated successfully!");
+  };
 
   const handleCancelTaskForm = () => {
     setShowTaskForm(false);
@@ -240,11 +251,11 @@ export function ProjectDetails() {
         )}
 
         {projectTasks.length > 0 ? (
-        <KanbanBoard
-  tasks={projectTasks}
-  members={projectMembers}
-  onStatusChange={handleStatusChange}
-/>
+          <KanbanBoard
+            tasks={projectTasks}
+            members={projectMembers}
+            onStatusChange={handleStatusChange}
+          />
         ) : (
           <p className="py-8 text-center text-sm text-gray-400">
             No tasks assigned to this project yet.

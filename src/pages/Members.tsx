@@ -2,6 +2,7 @@
 import { useState } from "react";
 
 import { useData } from "../context/DataContext";
+import { useToast } from "../hooks/useToast";
 
 import type { Member } from "../types";
 
@@ -22,6 +23,8 @@ export function Members() {
     tasks,
   } = useData();
 
+  const { showToast } = useToast();
+
   const [showForm, setShowForm] = useState(false);
   const [editingMember, setEditingMember] = useState<Member | undefined>();
 
@@ -34,6 +37,8 @@ export function Members() {
             : member
         )
       );
+
+      showToast("Member updated successfully!");
     } else {
       const newMember: Member = {
         id: crypto.randomUUID(),
@@ -41,6 +46,8 @@ export function Members() {
       };
 
       setMembers([...members, newMember]);
+
+      showToast("Member added successfully!");
     }
 
     setShowForm(false);
@@ -75,6 +82,8 @@ export function Members() {
     setMembers(
       members.filter((member) => member.id !== memberId)
     );
+
+    showToast("Member deleted successfully!");
   };
 
   const handleCancel = () => {

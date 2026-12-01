@@ -3,6 +3,7 @@ import type { Project, Member } from "../../types";
 
 import { Link } from "react-router-dom";
 import { useData } from "../../context/DataContext";
+import { useToast } from "../../hooks/useToast";
 
 import { Card } from "../ui/Card";
 import { Badge } from "../ui/Badge";
@@ -17,6 +18,7 @@ export function ProjectCard({
   members,
 }: ProjectCardProps) {
   const { projects, setProjects, tasks, setTasks } = useData();
+  const { showToast } = useToast();
 
   const statusColors = {
     active: "green",
@@ -48,6 +50,8 @@ export function ProjectCard({
     setTasks(
       tasks.filter((task) => task.projectId !== project.id)
     );
+
+    showToast("Project deleted successfully!");
   }
 
   return (

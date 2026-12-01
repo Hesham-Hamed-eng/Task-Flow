@@ -2,6 +2,8 @@
 import { useNavigate } from "react-router-dom";
 
 import { useData } from "../context/DataContext";
+import { useToast } from "../hooks/useToast";
+
 import {
   ProjectForm,
   type ProjectFormValues,
@@ -11,6 +13,7 @@ import type { Project } from "../types";
 
 export function ProjectNew() {
   const { projects, setProjects, members } = useData();
+  const { showToast } = useToast();
 
   const navigate = useNavigate();
 
@@ -22,6 +25,8 @@ export function ProjectNew() {
     };
 
     setProjects([...projects, newProject]);
+
+    showToast("Project created successfully!");
 
     navigate("/projects");
   }

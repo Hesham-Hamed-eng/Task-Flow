@@ -2,6 +2,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 
 import { useData } from "../context/DataContext";
+import { useToast } from "../hooks/useToast";
 
 import {
   ProjectForm,
@@ -13,7 +14,8 @@ export function ProjectEdit() {
 
   const navigate = useNavigate();
 
- const { projects, setProjects, members } = useData();
+  const { projects, setProjects, members } = useData();
+  const { showToast } = useToast();
 
   const project = projects.find((item) => item.id === id);
 
@@ -30,6 +32,8 @@ export function ProjectEdit() {
     );
 
     setProjects(updatedProjects);
+
+    showToast("Project updated successfully!");
 
     navigate("/projects");
   }
@@ -60,12 +64,12 @@ export function ProjectEdit() {
         </p>
       </div>
 
-   <ProjectForm
-  initialValues={project}
-  members={members}
-  onSubmit={handleUpdateProject}
-  submitLabel="Save Changes"
-/>
+      <ProjectForm
+        initialValues={project}
+        members={members}
+        onSubmit={handleUpdateProject}
+        submitLabel="Save Changes"
+      />
     </div>
   );
 }

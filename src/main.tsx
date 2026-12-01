@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 import { DataProvider } from "./context/DataContext";
+import { ToastProvider } from "./context/ToastContext";
 
 import "./index.css";
 import App from "./App.tsx";
@@ -14,7 +15,9 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <AuthProvider>
         <DataProvider>
-          <App />
+          <ToastProvider>
+            <App />
+          </ToastProvider>
         </DataProvider>
       </AuthProvider>
     </BrowserRouter>
